@@ -1,0 +1,44 @@
+# Maven / Build
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Base de datos local H2 (application.yml: jdbc:h2:file:./data/taskflow)
+data/
+*.mv.db
+*.trace.db
+
+# Variables de entorno / Secretos locales (.env.example SÍ se commitea)
+.env
+.env.local
+.env.*.local
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Logs y temporales
+*.log
+logs/
+*.tmp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
