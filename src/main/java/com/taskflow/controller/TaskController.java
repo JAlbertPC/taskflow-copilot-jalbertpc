@@ -72,10 +72,18 @@ public class TaskController {
         return tareas.stream().map(TaskMapper::aResponse).toList();
     }
 
+    /** GET /tasks/overdue — tareas vencidas de todos los proyectos, ordenadas por fecha límite. */
+    @Operation(summary = "Lista tareas vencidas",
+            description = "Devuelve las tareas vencidas ordenadas por fecha límite ascendente.")
+    @GetMapping("/tasks/overdue")
+    public List<TaskResponse> getOverdueTasks() {
+        return taskService.vencidas().stream().map(TaskMapper::aResponse).toList();
+    }
+
     /** GET /tasks/{id} — 200 con TaskResponse, o 404 uniforme (orElseThrow -> advice). */
     @Operation(summary = "Obtiene una tarea por id",
             description = "200 con el TaskResponse; 404 uniforme si el id no existe.")
-    @GetMapping("/tasks/{id}")
+    @GetMapping("/tasks/{id:\\d+}")
     public TaskResponse getTaskPorId(@PathVariable("id") Long id) {
         Task task = taskService.buscarPorId(id)
                 .orElseThrow(() -> new TaskNotFoundException(id));
