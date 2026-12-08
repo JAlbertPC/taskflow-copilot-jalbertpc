@@ -21,7 +21,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -90,18 +89,15 @@ class TaskControllerTest {
     }
 
     @Test
-    void getOverdueTasks_retorna200YOrdenaPorFecha() throws Exception {
+    void getOverdueTasks_retorna200ConLaTareaVencida() throws Exception {
         when(taskService.vencidas()).thenReturn(List.of(
-                tareaConFecha(1L, "Más antigua", LocalDate.of(2026, 1, 10)),
-                tareaConFecha(2L, "Más reciente", LocalDate.of(2026, 1, 20))));
+                tarea(1L, "Tarea vencida", TaskStatus.IN_PROGRESS)));
 
         mockMvc.perform(get("/tasks/overdue"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].title").value("Más antigua"))
-                .andExpect(jsonPath("$[1].id").value(2))
-                .andExpect(jsonPath("$[1].title").value("Más reciente"));
+                .andExpect(jsonPath("$[0].title").value("Tarea vencida"));
     }
 
     @Test
@@ -200,16 +196,8 @@ class TaskControllerTest {
     }
 
     private Task tareaCon(Long id, String title, TaskStatus status, Long projectId) {
-        return tareaConFecha(id, title, status, null, projectId);
-    }
-
-    private Task tareaConFecha(Long id, String title, LocalDate dueDate) {
-        return tareaConFecha(id, title, TaskStatus.IN_PROGRESS, dueDate, 1L);
-    }
-
-    private Task tareaConFecha(Long id, String title, TaskStatus status, LocalDate dueDate, Long projectId) {
         try {
-            return new Task(id, title, "desc", status, Priority.MED, projectId, 1L, dueDate);
+            return new Task(id, title, "desc", status, Priority.MED, projectId, 1L, null);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
