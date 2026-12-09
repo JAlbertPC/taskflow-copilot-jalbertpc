@@ -1,0 +1,7 @@
+pbpaste > evidencia/dia2/usage.txt
+echo '--- al empezar el dia (MP-2) ---' >> evidencia/dia2/usage.txt
+cat usage-dia2-inicio.txt >> evidencia/dia2/usage.txt
+grep -nE '[0-9]+ / [0-9,]+ AIC' evidencia/dia2/usage.txt
+--- al empezar el dia (MP-2) ---
+pbpaste > /Users/gant/development/shits/academy/taskflow-api/usage-dia2-inicio.txt
+grep -nE '[0-9]+ / [0-9,]+ AIC' /Users/gant/development/shits/academy/taskflow-api/usage-dia2-inicio.txt
