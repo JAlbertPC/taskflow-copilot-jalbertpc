@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.matchesPattern;
+import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
@@ -86,6 +87,29 @@ class TaskControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].title").value("Primera"));
+    }
+
+    @Test
+    void getOverdueTasks_retorna200ConLaTareaVencida() throws Exception {
+        when(taskService.vencidas()).thenReturn(List.of(
+                tarea(1L, "Tarea vencida", TaskStatus.IN_PROGRESS)));
+
+        mockMvc.perform(get("/tasks/overdue"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].title").value("Tarea vencida"));
+    }
+
+    @Test
+    void getUnassignedTasks_retorna200ConIdYAssigneeNulo() throws Exception {
+        when(taskService.sinResponsable()).thenReturn(List.of(
+                tareaSinResponsable(4L, "Sin responsable")));
+
+        mockMvc.perform(get("/tasks/unassigned"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(4))
+                .andExpect(jsonPath("$[0].assigneeId").value(nullValue()));
     }
 
     @Test
@@ -183,9 +207,17 @@ class TaskControllerTest {
         return tareaCon(id, title, status, 1L);
     }
 
+    private Task tareaSinResponsable(Long id, String title) {
+        return tareaCon(id, title, TaskStatus.TODO, 1L, null);
+    }
+
     private Task tareaCon(Long id, String title, TaskStatus status, Long projectId) {
+        return tareaCon(id, title, status, projectId, 1L);
+    }
+
+    private Task tareaCon(Long id, String title, TaskStatus status, Long projectId, Long assigneeId) {
         try {
-            return new Task(id, title, "desc", status, Priority.MED, projectId, 1L, null);
+            return new Task(id, title, "desc", status, Priority.MED, projectId, assigneeId, null);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
