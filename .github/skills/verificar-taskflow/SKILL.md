@@ -15,8 +15,8 @@ perfil `h2`, usando el script `verificar.ps1` de esta misma carpeta.
    arranca, la prueba y la apaga él solo.
 2. Desde la raíz del repositorio, ejecuta **exactamente**:
 
-   ```powershell
-   pwsh -NoProfile -File .github/skills/verificar-taskflow/verificar.ps1
+   ```bash
+   bash .github/skills/verificar-taskflow/verificar.sh
    ```
 
    Tarda de 30 segundos a 3 minutos (empaquetar + arrancar; medido: 52 s solo y 1 min 59 s dentro de una
