@@ -104,6 +104,19 @@ public class TaskService {
                 .toList();
     }
 
+    /**
+     * Busca tareas cuyo título contiene q (sin distinguir mayúsculas), ordenadas por título.
+     * q se recorta con strip(); si falta o queda vacío lanza TaskValidationException.
+     */
+    public List<Task> buscarPorTitulo(String q) throws TaskValidationException {
+        if (q == null || q.strip().isEmpty()) {
+            throw new TaskValidationException("El parámetro 'q' es obligatorio.");
+        }
+        return repository.findByTitleContainingIgnoreCase(q.strip()).stream()
+                .sorted(TaskOrders.POR_TITULO)
+                .toList();
+    }
+
     /** Lista solo las tareas vencidas, ordenadas por fecha límite ascendente. */
     public List<Task> vencidas() {
         return repository.findAll().stream()
