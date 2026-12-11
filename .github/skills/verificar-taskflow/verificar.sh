@@ -146,6 +146,7 @@ print("projectId={} totalTasks={} TODO={} IN_PROGRESS={} DONE={} overdue={} proj
 
     informar "GET /projects/99/summary responde 404" "HTTP $(http_code_only "${BASE}/projects/99/summary" "$TOKEN")" "HTTP 404"
     informar "GET /projects/1/summary sin token responde 401" "HTTP $(http_code_only "${BASE}/projects/1/summary")" "HTTP 401"
+    [[ -f "${RAIZ}/.github/skills/verificar-taskflow/casos-search.sh" ]] && source "${RAIZ}/.github/skills/verificar-taskflow/casos-search.sh"
   fi
 fi
 
